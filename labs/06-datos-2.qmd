@@ -1,0 +1,175 @@
+---
+title: "Laboratorio: ¿qué influye en la nota?"
+subtitle: "Unidad 4 · Semana 11 · Introducción a la Inteligencia Artificial"
+resources:
+  - datos/*.csv
+format:
+  html:
+    code-copy: true
+    code-overflow: wrap
+    toc: true
+    toc-title: "Actividades"
+    toc-depth: 2
+---
+
+## Antes de empezar
+
+- Trabajar en parejas.
+- Abrir [gemini.google.com](https://gemini.google.com) y Power BI Desktop.
+- Descargar los datos limpios: [encuesta_habitos_limpia.csv](datos/encuesta_habitos_limpia.csv). Todos usan este archivo, para que los resultados se puedan comparar.
+
+::: {.callout-note}
+## Apostar
+Antes de abrir los datos, anotar en pareja: ¿qué creen que influye más en la nota? Al final se comprueba.
+:::
+
+## Actividad 1. Cargar y primeros visuales
+
+1. **Obtener datos** → **Texto o CSV** → `encuesta_habitos_limpia.csv` → **Cargar**.
+2. Crear una **tarjeta** con el promedio de la nota.
+3. Crear un **gráfico de barras** con el promedio de la nota por carrera.
+4. Agregar un **segmentador** con `trabaja`.
+
+::: {.callout-warning}
+## Revisar
+- La tarjeta debe mostrar **11,28**. Si muestra 4387, está sumando: cambiarla a **Promedio**.
+- Al elegir `Sí` en el segmentador, ¿qué pasa con la tarjeta y las barras?
+:::
+
+## Actividad 2. Medidas con IA
+
+Una **medida** es un cálculo que devuelve un número. No se ve hasta que se pone en un visual.
+
+Crear una página nueva llamada **Medidas**. Para cada pregunta, la fórmula la escribe Gemini y se pega en Power BI:
+
+1. Pedirle la medida a Gemini (prompt 2A).
+2. **Inicio** → **Nueva medida**, pegarla y pulsar Enter. Aparece en el panel **Datos** con un ícono de calculadora.
+3. Crear una **tarjeta** y arrastrar la medida a ella.
+4. Anotar el resultado en la tabla.
+
+Al final, la página tiene una tarjeta por pregunta.
+
+| # | Pregunta | Resultado |
+|---|---|---|
+| 1 | ¿Cuál es la nota promedio de quienes duermen 5 horas o menos? | |
+| 2 | ¿Qué porcentaje de estudiantes trabaja? | |
+| 3 | ¿Cuál es la nota promedio de quienes trabajan y de quienes no? | |
+| 4 | ¿Cuántos estudiantes no tienen nota? | |
+| 5 | ¿Cuál es la nota promedio de quienes estudian 20 horas o más por semana? | |
+
+Prompt 2A
+
+```{.markdown}
+Estoy en Power BI Desktop. Tengo una tabla llamada encuesta_habitos_limpia con estas columnas:
+id, carrera, semestre, edad, trabaja (Sí o No), horas_sueno, horas_estudio, uso_ia (Nunca, A veces o Frecuentemente), nota (de 1 a 20, puede estar vacía).
+
+Escribe una medida DAX que responda: [pregunta].
+Explica en una línea qué hace.
+```
+
+::: {.callout-warning}
+## Revisar
+- ¿El resultado tiene sentido? Un promedio de nota debe estar entre 1 y 20. Un porcentaje, entre 0 % y 100 %.
+- Si el porcentaje aparece como 0,38, falta darle formato: seleccionar la medida → **Herramientas de medición** → **%**.
+- Pregunta 3: ¿se puede responder con dos medidas? ¿Y con una sola medida y un visual que tenga `trabaja` en el eje?
+- Si la medida da error, pegarle el error a Gemini.
+- Anotar qué medida falló o dio un valor distinto, y por qué.
+:::
+
+::: {.callout-important collapse="true"}
+## Valores de control (abrir después de calcular)
+1. 8,74
+2. 37,5 %
+3. Trabajan: 9,75. No trabajan: 12,18
+4. 11
+5. 12,89
+:::
+
+## Actividad 3. Una columna nueva
+
+Una **columna calculada** agrega un dato a cada fila de la tabla. Aquí se usa para clasificar a cada estudiante según cuánto duerme.
+
+1. Pedirle la fórmula a Gemini (prompt 3A).
+2. En el panel **Datos**, seleccionar la tabla `encuesta_habitos_limpia`.
+3. **Inicio** → **Nueva columna**. Se abre una barra de fórmulas arriba del lienzo.
+4. Borrar lo que aparece en la barra, pegar la fórmula de Gemini y pulsar Enter.
+5. La columna `Grupo de sueño` aparece en la tabla, en el panel **Datos**.
+
+Prompt 3A
+
+```{.markdown}
+En la misma tabla, escribe una columna calculada DAX llamada "Grupo de sueño" que clasifique horas_sueno así:
+- 5 o menos: "5 h o menos"
+- 6: "6 h"
+- 7 o más: "7 h o más"
+```
+
+Después, crear un gráfico de barras con `Grupo de sueño` en el eje y el **promedio** de la nota.
+
+::: {.callout-warning}
+## Revisar
+- Abrir la **vista de tabla** (icono de cuadrícula, a la izquierda) y comprobar que cada fila tiene su grupo.
+- Grupos: 91 estudiantes con 5 h o menos, 122 con 6 h y 187 con 7 h o más.
+:::
+
+::: {.callout-note}
+## Medida o columna
+¿Por qué `Grupo de sueño` es una columna y no una medida? ¿Y por qué el porcentaje de la actividad 2 es una medida y no una columna?
+:::
+
+## Actividad 4. La IA de Power BI frente a Gemini
+
+**Influenciadores clave**
+
+1. Agregar el visual **Influenciadores clave**.
+2. En **Analizar**, poner `nota`.
+3. En **Explicar por**, poner `horas_sueno`, `horas_estudio`, `trabaja`, `uso_ia`, `carrera` y `semestre`.
+
+**Árbol de descomposición**
+
+1. Agregar el visual **Árbol de descomposición**.
+2. En **Analizar**, poner `nota` como **Promedio**.
+3. En **Explicar por**, poner `Grupo de sueño`, `trabaja`, `uso_ia` y `carrera`.
+4. Usar el **+** para abrir niveles. Probar la opción **Valor alto**.
+
+**Gemini**
+
+Prompt 4A (adjuntar `encuesta_habitos_limpia.csv`)
+
+```{.markdown}
+Este archivo es una encuesta a 400 estudiantes universitarios. ¿Qué factores influyen en la nota? Dame los tres más importantes y los datos que sostienen cada uno.
+```
+
+Comparar las dos respuestas:
+
+| Factor | ¿Qué dice Power BI? | ¿Qué dice Gemini? | ¿Coinciden? |
+|---|---|---|---|
+| | | | |
+
+::: {.callout-warning}
+## Revisar
+- ¿Alguno dice que usar IA mejora la nota? Comprobarlo con un gráfico de barras de nota por `uso_ia`.
+- ¿Alguno destaca a Artes? ¿Cuántos estudiantes de Artes hay?
+- ¿Alguno dice que trabajar **causa** notas más bajas? Revisar cuánto duermen los que trabajan.
+:::
+
+## Actividad 5. Una página con conclusión
+
+Armar una página nueva que responda la pregunta de Bienestar:
+
+- Un **título que diga la conclusión**, no el tema. No "Notas por grupo", sino "Dormir 5 horas o menos baja la nota casi 4 puntos".
+- Dos o tres visuales que la sostengan.
+
+::: {.callout-warning}
+## Revisar
+- ¿Cada afirmación del título se ve en un visual?
+- ¿La conclusión se sostiene con suficientes estudiantes?
+:::
+
+## Para cerrar
+
+::: {.callout-tip}
+## Conversar en pareja
+- ¿Acertaron su apuesta del inicio?
+- ¿Qué afirmación de Gemini no se sostenía con los datos?
+:::
