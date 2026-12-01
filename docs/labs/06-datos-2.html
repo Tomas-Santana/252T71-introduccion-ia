@@ -164,19 +164,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Abrir <a href="https://gemini.google.com">gemini.google.com</a> y Power BI Desktop.</li>
 <li>Descargar los datos limpios: <a href="datos/encuesta_habitos_limpia.csv">encuesta_habitos_limpia.csv</a>. Todos usan este archivo, para que los resultados se puedan comparar.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Apostar
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Antes de abrir los datos, anotar en pareja: ¿qué creen que influye más en la nota? Al final se comprueba.</p>
-</div>
-</div>
 </section>
 <section id="actividad-1.-cargar-y-primeros-visuales" class="level2">
 <h2 class="anchored" data-anchor-id="actividad-1.-cargar-y-primeros-visuales">Actividad 1. Cargar y primeros visuales</h2>
@@ -274,14 +261,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>¿El resultado tiene sentido? Un promedio de nota debe estar entre 1 y 20. Un porcentaje, entre 0 % y 100 %.</li>
 <li>Si el porcentaje aparece como 0,38, falta darle formato: seleccionar la medida → <strong>Herramientas de medición</strong> → <strong>%</strong>.</li>
-<li>Pregunta 3: ¿se puede responder con dos medidas? ¿Y con una sola medida y un visual que tenga <code>trabaja</code> en el eje?</li>
 <li>Si la medida da error, pegarle el error a Gemini.</li>
 <li>Anotar qué medida falló o dio un valor distinto, y por qué.</li>
 </ul>
 </div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -290,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>8,74</li>
@@ -362,7 +348,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Agregar el visual <strong>Árbol de descomposición</strong>.</li>
 <li>En <strong>Analizar</strong>, poner <code>nota</code> como <strong>Promedio</strong>.</li>
 <li>En <strong>Explicar por</strong>, poner <code>Grupo de sueño</code>, <code>trabaja</code>, <code>uso_ia</code> y <code>carrera</code>.</li>
-<li>Usar el <strong>+</strong> para abrir niveles. Probar la opción <strong>Valor alto</strong>.</li>
+<li>Usar el <strong>+</strong> para abrir niveles de los otros campos.</li>
 </ol>
 <p><strong>Gemini</strong></p>
 <p>Prompt 4A (adjuntar <code>encuesta_habitos_limpia.csv</code>)</p>

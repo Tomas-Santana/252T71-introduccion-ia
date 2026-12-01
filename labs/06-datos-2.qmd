@@ -18,10 +18,6 @@ format:
 - Abrir [gemini.google.com](https://gemini.google.com) y Power BI Desktop.
 - Descargar los datos limpios: [encuesta_habitos_limpia.csv](datos/encuesta_habitos_limpia.csv). Todos usan este archivo, para que los resultados se puedan comparar.
 
-::: {.callout-note}
-## Apostar
-Antes de abrir los datos, anotar en pareja: ¿qué creen que influye más en la nota? Al final se comprueba.
-:::
 
 ## Actividad 1. Cargar y primeros visuales
 
@@ -71,7 +67,6 @@ Explica en una línea qué hace.
 ## Revisar
 - ¿El resultado tiene sentido? Un promedio de nota debe estar entre 1 y 20. Un porcentaje, entre 0 % y 100 %.
 - Si el porcentaje aparece como 0,38, falta darle formato: seleccionar la medida → **Herramientas de medición** → **%**.
-- Pregunta 3: ¿se puede responder con dos medidas? ¿Y con una sola medida y un visual que tenga `trabaja` en el eje?
 - Si la medida da error, pegarle el error a Gemini.
 - Anotar qué medida falló o dio un valor distinto, y por qué.
 :::
@@ -130,7 +125,7 @@ Después, crear un gráfico de barras con `Grupo de sueño` en el eje y el **pro
 1. Agregar el visual **Árbol de descomposición**.
 2. En **Analizar**, poner `nota` como **Promedio**.
 3. En **Explicar por**, poner `Grupo de sueño`, `trabaja`, `uso_ia` y `carrera`.
-4. Usar el **+** para abrir niveles. Probar la opción **Valor alto**.
+4. Usar el **+** para abrir niveles de los otros campos. 
 
 **Gemini**
 
